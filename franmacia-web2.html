@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fran Maciá Barbers — Alicante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #fafaf8;
+    --black: #111110;
+    --accent: #c13a1a;
+    --accent-dark: #971f08;
+    --gray-1: #f0ede8;
+    --gray-2: #e0dcd5;
+    --gray-3: #9a9590;
+    --gray-4: #5a5550;
+    --border: #d8d4ce;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 72px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px rgba(17,17,16,0.08); }
+
+  .nav-logo {
+    display: flex; align-items: baseline; gap: 8px;
+    text-decoration: none;
+  }
+  .nav-logo-main {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 26px;
+    letter-spacing: 0.06em;
+    color: var(--black);
+  }
+  .nav-logo-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-center {
+    display: flex; gap: 48px; list-style: none;
+    position: absolute; left: 50%; transform: translateX(-50%);
+  }
+  .nav-center a {
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--gray-4);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-center a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--accent);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-center a:hover { color: var(--black); }
+  .nav-center a:hover::after { transform: scaleX(1); }
+
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-tel {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: var(--gray-4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-tel:hover { color: var(--black); }
+
+  .nav-btn {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 11px 28px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .nav-btn:hover { background: var(--accent-dark); }
+
+  .hamburger2 { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; }
+  .hamburger2 span { width: 22px; height: 1.5px; background: var(--black); display: block; }
+
+  /* HERO */
+  .hero {
+    margin-top: 72px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 72px);
+  }
+
+  .hero-left {
+    background: var(--black);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80');
+    background-size: cover; background-position: center 20%;
+    opacity: 0.4;
+    mix-blend-mode: luminosity;
+  }
+  .hero-left-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(17,17,16,0.95) 30%, rgba(17,17,16,0.3) 100%);
+  }
+
+  .hero-left-content { position: relative; z-index: 2; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before { content:''; width:20px; height:1px; background:var(--accent); }
+
+  .hero-h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(80px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .hero-h1 .red { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 16px; font-weight: 300;
+    color: rgba(250,250,248,0.65);
+    line-height: 1.7; max-width: 360px;
+    margin-bottom: 44px;
+  }
+
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-red {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 36px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .btn-red:hover { background: var(--accent-dark); }
+
+  .btn-ghost-white {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 13px 36px;
+    border: 1px solid rgba(250,250,248,0.3);
+    color: rgba(250,250,248,0.8);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-ghost-white:hover { border-color: var(--white); color: var(--white); }
+
+  .hero-right {
+    display: grid; grid-template-rows: 1fr auto;
+  }
+
+  .hero-image {
+    overflow: hidden; position: relative;
+  }
+  .hero-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .hero-image:hover img { transform: scale(1.03); }
+
+  .hero-info-bar {
+    background: var(--gray-1);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(3,1fr);
+  }
+  .info-item {
+    padding: 28px 32px;
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .info-item:last-child { border-right: none; }
+  .info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gray-3);
+  }
+  .info-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; color: var(--black);
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    padding: 14px 0;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; gap: 64px; white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-track span {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--white);
+    flex-shrink: 0; opacity: 0.9;
+  }
+  .ticker-track .sep { opacity: 0.4; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* INTRO BAND */
+  .intro-band {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .intro-band-left {
+    padding: 100px 80px;
+    border-right: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .eyebrow::before { content:''; width:20px; height:1px; background:var(--accent); }
+
+  .intro-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.05; margin-bottom: 28px;
+  }
+  .intro-title em { font-style: italic; color: var(--accent); }
+
+  .intro-text {
+    font-size: 17px; font-weight: 300;
+    line-height: 1.9; color: var(--gray-4);
+    margin-bottom: 44px;
+  }
+
+  .intro-band-right {
+    display: grid; grid-template-rows: 1fr 1fr;
+  }
+  .intro-stat {
+    padding: 50px 60px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 32px;
+  }
+  .intro-stat:last-child { border-bottom: none; }
+  .stat-big {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 80px; line-height: 1;
+    color: var(--black);
+  }
+  .stat-big span { color: var(--accent); }
+  .stat-info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gray-3);
+    margin-bottom: 8px;
+  }
+  .stat-info-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--black);
+  }
+
+  /* SERVICES SECTION */
+  .services2 {
+    padding: 100px 60px;
+  }
+  .services2-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px; padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title-big {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(52px, 7vw, 96px);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+  }
+  .section-title-big span { color: var(--accent); }
+
+  .services2-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    border: 1px solid var(--border);
+  }
+
+  .svc-item {
+    padding: 48px 52px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+  .svc-item:nth-child(even) { border-right: none; }
+  .svc-item:nth-child(5), .svc-item:nth-child(6) { border-bottom: none; }
+  .svc-item:hover { background: var(--gray-1); }
+
+  .svc-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 72px;
+    color: var(--gray-2);
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.3s;
+  }
+  .svc-item:hover .svc-num { color: var(--accent); opacity: 0.3; }
+
+  .svc-body { flex: 1; }
+  .svc-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+  .svc-item:hover .svc-name { color: var(--accent); }
+  .svc-desc {
+    font-size: 14px; font-weight: 300;
+    color: var(--gray-4); line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .svc-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .svc-price {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px; color: var(--black);
+  }
+  .svc-duration {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--gray-3); text-transform: uppercase;
+  }
+
+  /* GALLERY 2 */
+  .gallery2 { border-top: 1px solid var(--border); }
+  .gallery2-header {
+    padding: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .gallery2-header h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(44px, 6vw, 80px);
+    letter-spacing: 0.02em;
+  }
+  .gallery2-header h2 span { color: var(--accent); }
+
+  .gallery2-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: 320px 240px;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .g2-item {
+    overflow: hidden; position: relative;
+    border-right: 1px solid var(--border);
+  }
+  .g2-item:last-child { border-right: none; }
+  .g2-item img {
+    width:100%; height:100%;
+    object-fit: cover;
+    filter: saturate(0.6);
+    transition: all 0.5s;
+  }
+  .g2-item:hover img { transform: scale(1.06); filter: saturate(1); }
+  .g2-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--accent);
+    opacity: 0; mix-blend-mode: multiply;
+    transition: opacity 0.4s;
+  }
+  .g2-item:hover::after { opacity: 0.15; }
+
+  .g2-1 { grid-column: 1/3; border-bottom: 1px solid var(--border); }
+  .g2-2 { border-bottom: 1px solid var(--border); }
+  .g2-3 { border-bottom: 1px solid var(--border); }
+  .g2-4 { grid-row: 2; border-right: 1px solid var(--border); }
+  .g2-5 { grid-row: 2; border-right: 1px solid var(--border); }
+  .g2-6 { grid-row: 2; grid-column: 3/5; border-right: none; }
+
+  /* PROCESS */
+  .process {
+    padding: 100px 60px;
+    background: var(--black);
+  }
+  .process-header { margin-bottom: 72px; }
+  .process-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .process-eyebrow::before { content:''; width:20px; height:1px; background:var(--accent); }
+  .process-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(52px, 7vw, 90px);
+    color: var(--white); letter-spacing: 0.02em;
+  }
+  .process-title span { color: var(--accent); }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 0;
+    border: 1px solid rgba(250,250,248,0.08);
+  }
+  .step {
+    padding: 48px 40px;
+    border-right: 1px solid rgba(250,250,248,0.08);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 100px; line-height: 0.9;
+    color: rgba(250,250,248,0.06); margin-bottom: 24px;
+  }
+  .step-icon {
+    font-size: 32px; margin-bottom: 20px; display: block;
+  }
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--white);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 14px; font-weight: 300;
+    color: rgba(250,250,248,0.5);
+    line-height: 1.7;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 100px 60px;
+    background: var(--gray-1);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .reviews-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .rating-block { text-align: right; }
+  .rating-score {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 64px; line-height: 1;
+    color: var(--black);
+  }
+  .rating-score span { color: var(--accent); }
+  .rating-stars { font-size: 18px; color: var(--accent); margin-bottom: 6px; }
+  .rating-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--gray-3); text-transform: uppercase;
+  }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 40px 36px;
+    position: relative;
+    transition: box-shadow 0.3s;
+  }
+  .review-card:hover { box-shadow: 0 12px 40px rgba(17,17,16,0.08); }
+  .review-stars { color: var(--accent); font-size: 13px; margin-bottom: 16px; }
+  .review-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; line-height: 1.7;
+    color: var(--black); font-style: italic;
+    margin-bottom: 28px;
+  }
+  .review-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+  .review-author-row { display: flex; align-items: center; gap: 14px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--black); display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--white);
+  }
+  .review-name { font-size: 14px; font-weight: 500; color: var(--black); margin-bottom: 2px; }
+  .review-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gray-3); }
+
+  /* CTA SECTION */
+  .cta2 {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .cta2-left {
+    background: var(--accent);
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .cta2-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(52px, 6vw, 90px);
+    letter-spacing: 0.02em;
+    color: var(--white);
+    line-height: 0.9; margin-bottom: 28px;
+  }
+  .cta2-text {
+    font-size: 17px; font-weight: 300;
+    color: rgba(250,250,248,0.8);
+    line-height: 1.7; margin-bottom: 44px; max-width: 360px;
+  }
+  .cta2-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-white {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 14px 36px;
+    background: var(--white);
+    color: var(--accent);
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .btn-white:hover { background: var(--gray-1); }
+  .btn-ghost-red {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 13px 36px;
+    border: 1px solid rgba(250,250,248,0.5);
+    color: var(--white);
+    text-decoration: none;
+    transition: border-color 0.3s;
+  }
+  .btn-ghost-red:hover { border-color: var(--white); }
+
+  .cta2-right {
+    background: var(--black);
+    padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .contact-list { display: flex; flex-direction: column; gap: 32px; }
+  .contact-row {
+    display: flex; align-items: flex-start; gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(250,250,248,0.08);
+  }
+  .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .contact-icon {
+    width: 48px; height: 48px; border: 1px solid rgba(250,250,248,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-info-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .contact-info-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--white);
+  }
+  .contact-info-sub {
+    font-size: 13px; font-weight: 300;
+    color: rgba(250,250,248,0.5);
+    margin-top: 2px;
+  }
+
+  /* FOOTER */
+  footer2 { display: block; }
+  .footer2 {
+    background: var(--black);
+    border-top: 1px solid rgba(250,250,248,0.08);
+    padding: 48px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer2-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px; letter-spacing: 0.06em;
+    color: var(--white); text-decoration: none;
+  }
+  .footer2-logo span { color: var(--accent); }
+  .footer2-links { display: flex; gap: 32px; }
+  .footer2-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(250,250,248,0.4);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer2-links a:hover { color: var(--white); }
+  .footer2-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: rgba(250,250,248,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* MOBILE NAV */
+  .mobile-overlay2 {
+    display: none;
+    position: fixed; inset: 0;
+    background: var(--white);
+    z-index: 999;
+    flex-direction: column;
+    padding: 100px 40px 60px;
+    gap: 32px;
+  }
+  .mobile-overlay2.open { display: flex; }
+  .mobile-overlay2 a {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 48px; letter-spacing: 0.03em;
+    color: var(--black); text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+  }
+  .mobile-overlay2 a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    nav { padding: 0 30px; }
+    .nav-center { display: none; }
+    .nav-tel { display: none; }
+    .hamburger2 { display: flex; }
+    .nav-btn { display: none; }
+
+    .hero { grid-template-columns: 1fr; grid-template-rows: 70vh auto; }
+    .hero-left { padding: 60px 30px; }
+    .hero-image { height: 300px; }
+    .hero-info-bar { grid-template-columns: 1fr; }
+    .info-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: none; }
+
+    .intro-band { grid-template-columns: 1fr; }
+    .intro-band-left { padding: 60px 30px; border-right: none; border-bottom: 1px solid var(--border); }
+    .intro-stat { padding: 40px 30px; }
+
+    .services2 { padding: 60px 30px; }
+    .services2-grid { grid-template-columns: 1fr; }
+    .svc-item { border-right: none !important; }
+    .svc-item:nth-child(5), .svc-item:nth-child(6) { border-bottom: 1px solid var(--border); }
+    .svc-item:last-child { border-bottom: none; }
+
+    .gallery2-header { padding: 40px 30px; }
+    .gallery2-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+    .g2-1 { grid-column: auto; height: 240px; }
+    .g2-6 { grid-column: auto; }
+
+    .process { padding: 60px 30px; }
+    .process-steps { grid-template-columns: repeat(2,1fr); }
+    .step { border-bottom: 1px solid rgba(250,250,248,0.08); }
+
+    .reviews { padding: 60px 30px; }
+    .reviews-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .rating-block { text-align: left; }
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    .cta2 { grid-template-columns: 1fr; }
+    .cta2-left, .cta2-right { padding: 60px 30px; }
+
+    .footer2 { flex-direction: column; gap: 20px; text-align: center; padding: 40px 30px; }
+    .footer2-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .process-steps { grid-template-columns: 1fr; }
+    .gallery2-grid { grid-template-columns: 1fr; }
+    .g2-item { height: 220px !important; }
+  }
+
+  /* SCROLL REVEALS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-d1 { transition-delay: 0.1s; }
+  .fade-in-d2 { transition-delay: 0.2s; }
+  .fade-in-d3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav2">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">Fran Maciá</span>
+    <span class="nav-logo-sub">Barbers · Alicante</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#servicios2">Servicios</a></li>
+    <li><a href="#galeria2">Galería</a></li>
+    <li><a href="#sobre2">Nosotros</a></li>
+    <li><a href="#contacto2">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+34600000000" class="nav-tel">+34 600 000 000</a>
+    <a href="tel:+34600000000" class="nav-btn">Reservar</a>
+  </div>
+  <button class="hamburger2" id="ham2" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="mobile-overlay2" id="mobileOverlay2">
+  <a href="#servicios2" onclick="closeMenu2()">Servicios</a>
+  <a href="#galeria2" onclick="closeMenu2()">Galería</a>
+  <a href="#sobre2" onclick="closeMenu2()">Nosotros</a>
+  <a href="#contacto2" onclick="closeMenu2()">Reservar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-left-bg"></div>
+    <div class="hero-left-overlay"></div>
+    <div class="hero-left-content">
+      <div class="hero-tag">Barbería Premium · Alicante</div>
+      <h1 class="hero-h1">
+        FRAN<br>
+        MACIÁ<br>
+        <span class="red">BARBERS</span>
+      </h1>
+      <p class="hero-desc">Precisión, estilo y carácter. La barbería de referencia en Alicante desde 2015.</p>
+      <div class="hero-buttons">
+        <a href="tel:+34600000000" class="btn-red">Reservar Cita</a>
+        <a href="#servicios2" class="btn-ghost-white">Ver Servicios</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=85" alt="Corte barbería">
+    </div>
+    <div class="hero-info-bar">
+      <div class="info-item">
+        <span class="info-label">Ubicación</span>
+        <span class="info-value">Alicante Centro</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Horario</span>
+        <span class="info-value">9:00 – 20:00</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Valoración</span>
+        <span class="info-value">★ 4.9 / 5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Corte Clásico</span><span class="sep">—</span>
+    <span>Degradado Fade</span><span class="sep">—</span>
+    <span>Afeitado Navaja</span><span class="sep">—</span>
+    <span>Arreglo Barba</span><span class="sep">—</span>
+    <span>Pack Completo</span><span class="sep">—</span>
+    <span>Fran Maciá Barbers · Alicante</span><span class="sep">—</span>
+    <span>Corte Clásico</span><span class="sep">—</span>
+    <span>Degradado Fade</span><span class="sep">—</span>
+    <span>Afeitado Navaja</span><span class="sep">—</span>
+    <span>Arreglo Barba</span><span class="sep">—</span>
+    <span>Pack Completo</span><span class="sep">—</span>
+    <span>Fran Maciá Barbers · Alicante</span><span class="sep">—</span>
+  </div>
+</div>
+
+<!-- INTRO BAND -->
+<section class="intro-band" id="sobre2">
+  <div class="intro-band-left">
+    <div class="eyebrow fade-in">Sobre Nosotros</div>
+    <h2 class="intro-title fade-in fade-in-d1">El Estilo<br>que te<br><em>Define</em></h2>
+    <p class="intro-text fade-in fade-in-d2">
+      En Fran Maciá Barbers somos más que una barbería: somos un espacio donde el cuidado personal se convierte en ritual. Técnica impecable, productos de primera calidad y un equipo apasionado por su oficio.
+    </p>
+    <a href="#servicios2" class="btn-red fade-in fade-in-d3">Explorar Servicios</a>
+  </div>
+  <div class="intro-band-right">
+    <div class="intro-stat fade-in">
+      <div class="stat-big">10<span>+</span></div>
+      <div>
+        <div class="stat-info-label">Experiencia</div>
+        <div class="stat-info-text">Años dominando el arte del corte en Alicante</div>
+      </div>
+    </div>
+    <div class="intro-stat fade-in fade-in-d1">
+      <div class="stat-big">5k<span>+</span></div>
+      <div>
+        <div class="stat-info-label">Clientes</div>
+        <div class="stat-info-text">Personas que confían en nosotros cada año</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services2" id="servicios2">
+  <div class="services2-header">
+    <div>
+      <div class="eyebrow fade-in">Lo que ofrecemos</div>
+      <h2 class="section-title-big fade-in fade-in-d1">NUES<span>TR</span>OS<br>SERVI<span>CI</span>OS</h2>
+    </div>
+    <a href="tel:+34600000000" class="btn-red fade-in">Reservar Ahora</a>
+  </div>
+  <div class="services2-grid fade-in">
+    <div class="svc-item">
+      <div class="svc-num">01</div>
+      <div class="svc-body">
+        <div class="svc-name">Corte Clásico</div>
+        <p class="svc-desc">Corte con tijera y máquina. Lavado, secado y estilizado. La base de todo buen look.</p>
+        <div class="svc-price-row">
+          <span class="svc-price">Desde 15€</span>
+          <span class="svc-duration">30 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-num">02</div>
+      <div class="svc-body">
+        <div class="svc-name">Fade & Degradado</div>
+        <p class="svc-desc">Skin fade, taper, high fade. Degradados perfectos con precisión milimétrica.</p>
+        <div class="svc-price-row">
+          <span class="svc-price">Desde 18€</span>
+          <span class="svc-duration">40 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-num">03</div>
+      <div class="svc-body">
+        <div class="svc-name">Afeitado Premium</div>
+        <p class="svc-desc">Navaja, toalla caliente, aceites esenciales y masaje facial. Una experiencia única.</p>
+        <div class="svc-price-row">
+          <span class="svc-price">Desde 20€</span>
+          <span class="svc-duration">30 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-num">04</div>
+      <div class="svc-body">
+        <div class="svc-name">Arreglo de Barba</div>
+        <p class="svc-desc">Perfilado y nivelado profesional. Hidratación y definición para tu barba perfecta.</p>
+        <div class="svc-price-row">
+          <span class="svc-price">Desde 12€</span>
+          <span class="svc-duration">20 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-num">05</div>
+      <div class="svc-body">
+        <div class="svc-name">Pack Completo</div>
+        <p class="svc-desc">Corte + barba + afeitado. La experiencia barbería completa en una visita.</p>
+        <div class="svc-price-row">
+          <span class="svc-price">Desde 35€</span>
+          <span class="svc-duration">75 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-num">06</div>
+      <div class="svc-body">
+        <div class="svc-name">Tratamientos</div>
+        <p class="svc-desc">Hidratación, anticaída, masaje capilar. Cuida tu cabello desde adentro.</p>
+        <div class="svc-price-row">
+          <span class="svc-price">Desde 25€</span>
+          <span class="svc-duration">30 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery2" id="galeria2">
+  <div class="gallery2-header">
+    <h2 class="fade-in">NUESTRA <span>GALERÍA</span></h2>
+    <a href="https://instagram.com" class="btn-red fade-in">Ver Instagram →</a>
+  </div>
+  <div class="gallery2-grid">
+    <div class="g2-item g2-1">
+      <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=900&q=80" alt="Fade">
+    </div>
+    <div class="g2-item g2-2">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80" alt="Interior">
+    </div>
+    <div class="g2-item g2-3">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Barbero">
+    </div>
+    <div class="g2-item g2-4">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&q=80" alt="Barba">
+    </div>
+    <div class="g2-item g2-5">
+      <img src="https://images.unsplash.com/photo-1517832207067-4db24a2ae47c?w=500&q=80" alt="Herramientas">
+    </div>
+    <div class="g2-item g2-6">
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80" alt="Corte">
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-header">
+    <div class="process-eyebrow fade-in">Cómo Trabajamos</div>
+    <h2 class="process-title fade-in fade-in-d1">TU VISITA<br><span>PERFECTA</span></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step fade-in">
+      <div class="step-num">01</div>
+      <span class="step-icon">📅</span>
+      <div class="step-title">Reserva tu Cita</div>
+      <p class="step-desc">Llámanos, escríbenos por WhatsApp o pásate directamente. Sin complicaciones.</p>
+    </div>
+    <div class="step fade-in fade-in-d1">
+      <div class="step-num">02</div>
+      <span class="step-icon">☕</span>
+      <div class="step-title">Bienvenida</div>
+      <p class="step-desc">Llega, relájate y disfruta de nuestro ambiente. Te ofrecemos café o agua mientras esperas.</p>
+    </div>
+    <div class="step fade-in fade-in-d2">
+      <div class="step-num">03</div>
+      <span class="step-icon">✂️</span>
+      <div class="step-title">El Servicio</div>
+      <p class="step-desc">Tu barbero te consulta, propone y ejecuta el look perfecto para tu estilo y tipo de cabello.</p>
+    </div>
+    <div class="step fade-in fade-in-d3">
+      <div class="step-num">04</div>
+      <span class="step-icon">🪞</span>
+      <div class="step-title">Resultado Final</div>
+      <p class="step-desc">Sales impecable. Te mostramos el resultado y te damos consejos para mantener el estilo en casa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="reviews-header fade-in">
+    <div>
+      <div class="eyebrow">Opiniones Reales</div>
+      <h2 class="section-title-big" style="font-size:clamp(44px,5vw,72px)">LO QUE<br><span>DICEN</span></h2>
+    </div>
+    <div class="rating-block">
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-score">4.<span>9</span></div>
+      <div class="rating-count">+180 reseñas en Google</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"El mejor barbero de Alicante, sin duda. Fran te escucha, entiende lo que quieres y lo supera. No voy a ningún otro sitio."</p>
+      <div class="review-divider"></div>
+      <div class="review-author-row">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">Javier Ortega</div>
+          <div class="review-date">Hace 1 semana · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in fade-in-d1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Me hice el pack completo y fue una experiencia de lujo. El afeitado con navaja es increíble. Salí renovado por completo."</p>
+      <div class="review-divider"></div>
+      <div class="review-author-row">
+        <div class="review-avatar">P</div>
+        <div>
+          <div class="review-name">Pablo Martínez</div>
+          <div class="review-date">Hace 2 semanas · Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in fade-in-d2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"El ambiente del local es genial, muy acogedor. Los barberos son muy profesionales y el resultado siempre es perfecto. ¡Recomendadísimo!"</p>
+      <div class="review-divider"></div>
+      <div class="review-author-row">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Rodrigo Sánchez</div>
+          <div class="review-date">Hace 3 semanas · Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA & CONTACT -->
+<section class="cta2" id="contacto2">
+  <div class="cta2-left">
+    <h2 class="cta2-title fade-in">RESERVA<br>TU CITA</h2>
+    <p class="cta2-text fade-in fade-in-d1">Llámanos, mándanos un WhatsApp o pásate por el local. Estamos en el centro de Alicante esperándote.</p>
+    <div class="cta2-buttons fade-in fade-in-d2">
+      <a href="tel:+34600000000" class="btn-white">📞 Llamar</a>
+      <a href="https://wa.me/34600000000" class="btn-ghost-red">WhatsApp</a>
+    </div>
+  </div>
+  <div class="cta2-right">
+    <div class="contact-list">
+      <div class="contact-row fade-in">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Dirección</div>
+          <div class="contact-info-value">Calle Mayor, 12</div>
+          <div class="contact-info-sub">03001 Alicante, España</div>
+        </div>
+      </div>
+      <div class="contact-row fade-in fade-in-d1">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-info-label">Horario</div>
+          <div class="contact-info-value">Lun – Vie: 9–20h</div>
+          <div class="contact-info-sub">Sábado: 9–15h · Domingo: Cerrado</div>
+        </div>
+      </div>
+      <div class="contact-row fade-in fade-in-d2">
+        <div class="contact-icon">📲</div>
+        <div>
+          <div class="contact-info-label">Contacto</div>
+          <div class="contact-info-value">+34 600 000 000</div>
+          <div class="contact-info-sub">info@franmaciabarbers.es</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer2">
+  <a href="#" class="footer2-logo">FRAN MACIÁ <span>BARBERS</span></a>
+  <div class="footer2-links">
+    <a href="#servicios2">Servicios</a>
+    <a href="#galeria2">Galería</a>
+    <a href="#sobre2">Nosotros</a>
+    <a href="#contacto2">Contacto</a>
+    <a href="https://instagram.com">Instagram</a>
+  </div>
+  <span class="footer2-copy">© 2025 · Alicante</span>
+</div>
+
+<script>
+  // Nav scroll
+  const nav2 = document.getElementById('nav2');
+  window.addEventListener('scroll', () => {
+    nav2.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger
+  const ham2 = document.getElementById('ham2');
+  const mobileOverlay2 = document.getElementById('mobileOverlay2');
+  ham2.addEventListener('click', () => mobileOverlay2.classList.toggle('open'));
+  function closeMenu2() { mobileOverlay2.classList.remove('open'); }
+
+  // Scroll reveals
+  const fades = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  fades.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
